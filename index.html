@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diccionario LSC | Lengua de Señas Colombiana</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            screens: {
+              tv: "2560px",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="p-4 md:p-8 lg:p-12 min-h-screen relative">
+    <!-- Animated Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container mx-auto relative z-10">
+      <!-- Header -->
+      <header class="mb-12 text-center">
+        <h1
+          class="text-4xl md:text-6xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#008BC2] to-[#00BD2F] drop-shadow-2xl"
+        >
+          Diccionario LSC
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl font-light">
+          Explora la Lengua de Señas Colombiana de forma futurista e inmersiva
+        </p>
+      </header>
+
+      <!-- Main Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left Panel: Search & Results -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+          <div class="glass-panel p-6">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+              <svg
+                class="w-5 h-5 text-[#008BC2]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                ></path>
+              </svg>
+              Buscar Palabra
+            </h2>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Escribe aquí..."
+              class="search-input text-lg"
+            />
+          </div>
+
+          <div
+            class="glass-panel p-6 flex-1 max-h-[60vh] overflow-hidden flex flex-col"
+          >
+            <h2 class="text-xl font-semibold mb-4">Resultados</h2>
+            <div id="resultsList" class="overflow-y-auto pr-2 space-y-2 flex-1">
+              <!-- Search results will appear here -->
+              <div class="text-gray-500 italic p-4 text-center">
+                Empieza a escribir para buscar...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel: Video Player -->
+        <div class="lg:col-span-8">
+          <div class="glass-panel p-6 h-full flex flex-col">
+            <div
+              id="selectedWordTitle"
+              class="text-2xl font-bold mb-6 text-[#00BD2F]"
+            >
+              Selecciona una palabra
+            </div>
+
+            <div
+              class="video-container flex-1 min-h-[300px] md:min-h-[500px] shadow-2xl"
+            >
+              <video id="mainVideo" class="w-full h-full object-contain" loop>
+                <source src="" type="video/mp4" />
+                Tu navegador no soporta videos.
+              </video>
+
+              <!-- Center Play Overlay -->
+              <div id="playOverlay" class="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity cursor-pointer">
+                <div class="w-20 h-20 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 shadow-2xl">
+                    <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.333-5.89a1.5 1.5 0 000-2.538L6.3 2.841z"></path></svg>
+                </div>
+              </div>
+
+              <!-- Custom Controls -->
+              <div class="video-controls">
+                <div class="progress-bar" id="progressBar">
+                  <div class="progress-filled" id="progressFilled"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-4">
+                    <button
+                      id="playPauseBtn"
+                      class="hover:text-[#008BC2] transition-colors"
+                    >
+                      <svg
+                        class="w-8 h-8"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.333-5.89a1.5 1.5 0 000-2.538L6.3 2.841z"
+                        ></path>
+                      </svg>
+                    </button>
+                    <div id="videoTime" class="text-sm font-mono opacity-80">
+                      00:00 / 00:00
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <button
+                      id="loopBtn"
+                      class="p-2 rounded-full hover:bg-white/10 transition-all text-gray-400"
+                      title="Repetir auto"
+                    >
+                      <svg
+                        class="w-6 h-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                        ></path>
+                      </svg>
+                    </button>
+                    <div class="flex items-center gap-2">
+                      <svg
+                        class="w-5 h-5 opacity-60"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.1"
+                        value="1"
+                        id="volumeSlider"
+                        class="w-20 accent-[#00BD2F]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-6 p-4 rounded-xl bg-white/5 border border-white/10 text-sm text-gray-400"
+            >
+              <p>
+                <strong>Nota:</strong> Los videos se cargan desde la biblioteca
+                local. Asegúrate de que los archivos estén en la carpeta
+                <code>LSC_videos</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-12 text-center text-gray-500 text-sm">
+        &copy; 2026 Diccionario LSC Inmersivo. Todos los derechos reservados.
+      </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
